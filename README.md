@@ -6,12 +6,10 @@ SLchat is an interactive chatbot app built with Streamlit that utilizes the Open
 
 - **Text-based Chat:** Communicate with the OpenAI chatbot using text prompts.
 - **File Uploads:** Upload files in various formats including PDF, DOCX, PPTX, XLSX, CSV, EPUB, images, audio, and more. The chatbot processes and analyzes the data based on your instructions.
-- **Multiple AI Models:** Choose from updated LLM variants:
-  - **o3-mini-2025-01-31:** Fast, flexible, intelligent reasoning model.
-  - **gpt-4o-2024-08-06:** Fast, intelligent, flexible GPT model.
-  - **o1-2024-12-17:** High-intelligence reasoning model.
-  - **gpt-4.5-preview-2025-02-27:** Largest and most capable GPT model.
-  - **o1-pro-2025-03-19:** A version of o1 with more compute for better responses.
+- **Multiple AI Models** are available in the sidebar.
+  - **GPT-6.2 Sol** (`gpt-6.2-sol`) is the default for everyday chat and questions about documents.
+  - **GPT-6.1 Terra** (`gpt-6.1-terra`) is a lower-cost option for summaries and extracting information.
+  - **GPT-6.2 Astra** (`gpt-6.2-astra`) handles complex analysis and document comparisons.
 - **Simplified Settings:** The temperature parameter has been removed to streamline the interaction experience.
 
 ## Installation
@@ -41,7 +39,7 @@ Follow these steps to run the app locally:
    Enter your OpenAI API Key in the input box on the left sidebar. This key is required for the app to connect to the OpenAI API.
 
 2. **Choose a Model:**  
-   Select from the updated list of available AI models (e.g., `o3-mini`, `gpt-4o`, `o1`, `gpt-4.5-preview`, `o1-pro`) from the sidebar.
+   Choose GPT-6.2 Sol, GPT-6.1 Terra, or GPT-6.2 Astra in the sidebar. GPT-6.2 Sol is selected by default.
 
 3. **Text Input:**  
    Enter your text prompts in the input field and press "Send" to interact with the chatbot.
