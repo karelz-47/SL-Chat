@@ -46,55 +46,15 @@ if api_key:
 else:
     st.sidebar.warning("Enter your API Key to send messages.")
 
-###############################################################################
-# UPDATED MODEL LIST, DESCRIPTIONS, AND LIMITS
-###############################################################################
-
-# Model usage limits (for reference, if you need them)
-model_limits = {
-    "gpt-4o-2024-08-06": {
-        "TPM": 2_000_000,  # tokens per minute
-        "RPM": 10_000      # requests per minute
-    },
-    "o3-mini-2025-01-31": {
-        "TPM": 10_000_000,
-        "RPM": 10_000
-    },
-    "o1-pro-2025-03-19": {
-        "TPM": 2_000_000,
-        "RPM": 10_000
-    },
-    "o1-2024-12-17": {
-        "TPM": 2_000_000,
-        "RPM": 10_000
-    },
-    "gpt-4.5-preview-2025-02-27": {
-        "TPM": 1_000_000,
-        "RPM": 10_000
-    }
-}
-
-# Model selection with descriptions
 model_options = {
-    "GPT-6.1 Sol (Recommended)": "gpt-6.1-sol",
-    "GPT-6 Astra (Most powerful)": "gpt-6-astra",
-    "GPT-6 Luna (Fastest and cheapest)": "gpt-6-luna"
+    "GPT-6.2 Sol (Recommended)": "gpt-6.2-sol",
+    "GPT-6.1 Terra (Lower cost)": "gpt-6.1-terra",
+    "GPT-6.2 Astra (Advanced analysis)": "gpt-6.2-astra",
 }
+max_completion_tokens = 32_768
 
-# For each model, define your context window and max output tokens as needed.
-model_specs = {
-    "gpt-6.1-sol": {"context_window": 1050000, "max_output_tokens": 32768},
-    "gpt-6-astra": {"context_window": 1050000, "max_output_tokens": 32768},
-    "gpt-6-luna": {"context_window": 1050000, "max_output_tokens": 32768}
-}
-###############################################################################
-
-model_name = st.sidebar.selectbox("Choose a model", list(model_options.keys()))
+model_name = st.sidebar.selectbox("Choose a model", list(model_options))
 selected_model = model_options[model_name]
-
-# Grab the relevant specs for the chosen model
-context_window_limit = model_specs[selected_model]["context_window"]
-max_output_tokens_limit = model_specs[selected_model]["max_output_tokens"]
 
 # Main chat interface
 st.title("🗨️ Custom OpenAI Chatbot")
@@ -131,16 +91,11 @@ if submit_button and user_input:
     if not api_key:
         st.error("Please enter your API key.")
     else:
-        # Decide which parameter to send to the API
-        # Typically "max_tokens" is for GPT-4-like models,
-        # "max_completion_tokens" for the 'o' series. Adjust as needed.
-        token_param = {"max_completion_tokens": max_output_tokens_limit}
-
         api_params = {
             "model": selected_model,
-            "messages": st.session_state['messages']
+            "messages": st.session_state["messages"],
+            "max_completion_tokens": max_completion_tokens,
         }
-        api_params.update(token_param)
 
         try:
             response = client.chat.completions.create(**api_params)
@@ -163,7 +118,6 @@ for msg in st.session_state['messages']:
 
 st.sidebar.markdown("---")
 st.sidebar.markdown("### 🆕 Version 8 Updates")
-st.sidebar.markdown("- Updated LLM variants available: o3 mini, GPT-4o, o1, GPT-4.5, o1 Pro")
 st.sidebar.markdown("- New filetypes processed: PDF, DOCX, PPTX, XLSX, CSV, EPUB, images, audio, etc.")
 st.sidebar.markdown("---")
 st.sidebar.markdown("⚠️ **Security Note:** Data is securely processed in-memory and not stored.")
